@@ -4,6 +4,6 @@ public class UPIPayment implements PaymentService{
 
     @Override
     public void pay(double amount) {
-        System.out.println("UPI Payment logic...");
+        System.out.println("UPI Payment logic.");
     }
 }
