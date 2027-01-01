@@ -1,0 +1,117 @@
+Design a Parking Lot Management System.
+
+Question 1: Before identifying classes or writing Java code, what clarification questions would you ask me about the Parking Lot system?
+
+Functional Requirement:
+
+1.) Do we've multi-level parking system like bikes must be in 1st and cars in 2nd and others in 3rd category.?
+2.) Do we charge hourly based or on-time in whole day.?
+3.) Entry and exist points are same or entry is different from exist.?
+4.) Do we holding any memberships like premium(nearest parking to lift).
+5.) Do we support advanced booking with slots.?
+6.) Do we support cash and online payments like UPI, Net Banking, Credit, debit cards.?
+
+
+Non-Functional Requirement:
+
+1) Do we need to prevent concurrent bookings.?
+2) What is down-time.?
+3) Expected QPS.?
+4) Security and privacy.?
+5) Once user left how much latency is enough to display the slot as available.?
+
+
+Parking Lot — Confirmed requirements
+- Three parking floors.
+- Supports bikes and cars.
+- Each floor has multiple parking spots.
+- Bikes and cars have compatible spot types.
+- No advance booking.
+- Payment happens at the exit gate.
+- Hourly pricing.
+- Multiple entry and exit gates.
+- Premium membership offers a discount.
+- Prevent two vehicles from occupying the same spot.
+
+Tell me:
+1. What are the main classes/entities?
+2. Which classes should be enums?
+3. Which classes are responsible for business logic?
+
+
+class VechileDetails{
+	// Used to save vechile data in db..
+	public Long id;
+	public String vehiclePlatNumber;
+	public LocalDate entryAtGate; // to calculate fare
+	public Long entryGateNumber; ////During mutilple exit cases
+	public Character vehicleType; //(like cab,personal)
+	public String vehicleBrand; //(like Tata, Honda,Hero)
+	public String vehicleModel; //(like tiago,punch, KTM)
+	public String carEdition; //(like Petrol,EV)
+	public LocalDate exitAtGate; // to calculate fare
+	public Long exitGateNumber; //During mutilple exit cases
+	public Boolean isPremiumMember;
+}
+
+class ParkingLotDetails{
+	//May be this static data because once building constrcuted and ready with parking slots all slots are fixed
+	public Long id;
+	public Floor floorNumber;
+	public String slotID;
+	public String slotFor; (like for Car,Bike.?)
+	public Long createdBy; // this establishes relation b/w GateSecurityInfo
+	public LocalDate lastUpdate;
+	public boolean isSlotAvaliable; //locking slot using optimistic locking prevents concurrency issues
+}
+
+class GateSecurityInfo{
+	public Long id;
+	public String firstName;
+	public String lastName;
+	public Floor floorNumber;
+}
+
+class TokenDetails{
+	public Long tokenId;
+	public Long gateSecurityId; //Like who is logged in or printed token;
+	public Long vechileId; // VechileDetails we're nomralizing
+	public LocalDate generatedAt;
+	public Floor floorNumber;
+	public String slotID;
+
+}
+
+class PaymentInformation{
+	public UUID paymentId;
+	public Long tokenId;
+	public Double amount;
+	public String paymentType;
+	public Long cashierId; ///Like who is logged in or collected money specially cash cases to tally & track this infomation
+	public LocalDate paymentDoneAt;
+
+}
+
+
+
+Enums:
+-------
+enums Floor{
+	First_Floor,Second_Floor,Third_Floor
+}
+
+enums VechileType{
+	BIKE,CAR
+}
+===================================================================|
+|Enum	        Values                                             |
+VehicleType	    BIKE, CAR                                          |
+SpotType	    TWO_WHEELER, FOUR_WHEELER                          |
+SpotStatus	    AVAILABLE, OCCUPIED, RESERVED, MAINTENANCE         |
+TicketStatus	ACTIVE, CLOSED, LOST                               |
+PaymentMethod	CASH, UPI, CREDIT_CARD, DEBIT_CARD, NET_BANKING    |
+PaymentStatus	PENDING, SUCCESS, FAILED, REFUNDED                 |
+GateType	    ENTRY, EXIT                                        |
+FuelType	    PETROL, DIESEL, ELECTRIC, HYBRID                   |
+===================================================================|
+
