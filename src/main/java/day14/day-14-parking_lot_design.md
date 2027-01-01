@@ -8,7 +8,7 @@ Functional: support bikes and cars; multiple floors and entry/exit gates; compat
 
 Non-functional: prevent double allocation; maintain payment/ticket consistency; support concurrent entry/exit; quick allocation; protect payment and user information.
 
-## 2. Core entities
+## 2. Core entities.
 
 | Entity | Responsibility |
 |---|---|
